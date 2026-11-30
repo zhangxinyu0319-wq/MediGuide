@@ -24,6 +24,7 @@ export async function verifyClerk(token,env,request){
  const valid=await crypto.subtle.verify('RSASSA-PKCS1-v1_5',key,base64url(parts[2]),signed);
  if(!valid)throw new Error('Invalid token signature');return payload.sub;
 }
+// Explicit locale mapping; keep this as a block function to avoid escaped-newline build errors.
 function ctxLanguage(input) {
   const language = input && input.context ? input.context.language : 'en';
   if (language === 'zh') return 'Simplified Chinese';
