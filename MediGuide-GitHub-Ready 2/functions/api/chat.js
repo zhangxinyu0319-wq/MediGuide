@@ -25,8 +25,9 @@ export async function verifyClerk(token,env,request){
  if(!valid)throw new Error('Invalid token signature');return payload.sub;
 }
 function ctxLanguage(input) {
-  if (input?.context?.language === 'zh') return 'Simplified Chinese';
-  if (input?.context?.language === 'ta') return 'Tamil';
+  const language = input && input.context ? input.context.language : 'en';
+  if (language === 'zh') return 'Simplified Chinese';
+  if (language === 'ta') return 'Tamil';
   return 'English (Singapore)';
 }
 const policies=policyData.map(({id,name,insurer,ward,annualLimit,deductible,coinsurance,details,extra})=>({id,name,insurer,ward,annualLimit,deductible,coinsurance,details,extra}));
